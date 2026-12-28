@@ -1,0 +1,505 @@
+/* The same colors, letters and corners as the app. See design/design.md in its repository. */
+
+@font-face {
+  font-family: Nunito;
+  src: url("fonts/nunito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("fonts/nunito-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Only for the receipt. */
+@font-face {
+  font-family: "PT Mono";
+  src: url("fonts/pt-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+20AC;
+}
+
+@font-face {
+  font-family: "PT Mono";
+  src: url("fonts/pt-mono-cyrillic-400-normal.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0400-045F, U+2116;
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #fdfaf4;
+  --text: #2b332e;
+  --text-secondary: #5a645d;
+  --primary: #2f7045;
+  --border: #e3e0d6;
+  --highlight: #cdebdb;
+  --sky-top: #d9f2e5;
+  --sky-bottom: #9fd6bd;
+  --star: #fffc;
+  --phone: #2b332e;
+  /* The receipt is paper, so it stays white in the dark. */
+  --paper: #fffefa;
+  --ink: #2b332e;
+  --corner: 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131a16;
+    --text: #f1f4ee;
+    --text-secondary: #b1bbb3;
+    --primary: #8fd0a3;
+    --border: #334038;
+    --highlight: #2d4b3a;
+    --sky-top: #1f3d31;
+    --sky-bottom: #2f5c48;
+    --star: #fff4;
+    --phone: #46554c;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font:
+    500 1.125rem/1.6 Nunito,
+    system-ui,
+    sans-serif;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(100% - 48px, 1120px);
+  margin-inline: auto;
+}
+
+/* The top line. On the landing page it is the top of the sky. */
+
+.on-sky {
+  background: var(--sky-top);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding-block: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 10px;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* The sky, with the mascots and the receipt */
+
+.sky {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: calc(var(--corner) + 48px);
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+}
+
+/* The stars from the logo, only where there is no text. */
+.sky::before {
+  --star-shape: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" stroke="%23000" stroke-width="3" stroke-linecap="round"%3E%3Cpath d="M7 2v10M2 7h10"/%3E%3C/svg%3E');
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--star);
+  content: "";
+  -webkit-mask:
+    var(--star-shape) calc(100% - 5px) 14% / 14px no-repeat,
+    var(--star-shape) 6px 33% / 12px no-repeat,
+    var(--star-shape) calc(100% - 6px) 38% / 12px no-repeat;
+  mask:
+    var(--star-shape) calc(100% - 5px) 14% / 14px no-repeat,
+    var(--star-shape) 6px 33% / 12px no-repeat,
+    var(--star-shape) calc(100% - 6px) 38% / 12px no-repeat;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 16px;
+}
+
+.hero h1 {
+  max-width: 13ch;
+  font-size: clamp(2.375rem, 1.5rem + 4vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.hero-text p {
+  max-width: 34em;
+  margin-top: 20px;
+}
+
+.hero-text .soon {
+  font-weight: 700;
+}
+
+/* The mascots stand on the printer, and the receipt comes out of it. */
+
+.printer {
+  width: min(100%, 372px);
+  margin-inline: auto;
+}
+
+.mascots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* The pictures have a little empty space under the feet. */
+  margin-bottom: -4px;
+}
+
+.mascots img {
+  width: auto;
+  height: min(36vw, 156px);
+}
+
+.slot {
+  position: relative;
+  z-index: 1;
+  height: 18px;
+  border-radius: 9px;
+  background: #2f7045;
+}
+
+.paper {
+  margin: -9px 8px 0;
+  overflow: hidden;
+}
+
+.receipt {
+  /* The torn edge: a row of teeth, 14px wide and 8px high. */
+  --teeth: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 0 100% / 14px 8px repeat-x;
+  padding: 33px 20px 32px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 0.875rem/1.5 "PT Mono",
+    ui-monospace,
+    monospace;
+  text-align: center;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7.5px) no-repeat,
+    var(--teeth);
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7.5px) no-repeat,
+    var(--teeth);
+  animation: print 1.5s steps(17) both;
+}
+
+@keyframes print {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.receipt .name {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.receipt dl {
+  margin-block: 16px;
+  border-top: 2px dashed #87918a;
+}
+
+.receipt dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+  text-align: left;
+}
+
+.receipt dl div:first-child {
+  padding-top: 14px;
+}
+
+.receipt dd {
+  white-space: nowrap;
+}
+
+.receipt dl .total {
+  margin-top: 14px;
+  padding-block: 12px;
+  border-block: 2px dashed #87918a;
+  font-size: 1.25rem;
+}
+
+/* The place of the QR code. When there is an APK, a real code goes here, see README.md. */
+
+.qr {
+  position: relative;
+  width: 168px;
+  margin: 24px auto 8px;
+}
+
+.qr span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding-inline: 20px;
+  font:
+    800 1.25rem/1.15 Nunito,
+    system-ui,
+    sans-serif;
+}
+
+.receipt .bye {
+  margin-top: 16px;
+}
+
+/* The page lies over the sky, like in the app. */
+
+.sheet {
+  position: relative;
+  margin-top: calc(-1 * var(--corner));
+  border-radius: var(--corner) var(--corner) 0 0;
+  background: var(--background);
+}
+
+.sheet h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+}
+
+.jobs {
+  display: grid;
+  gap: 64px;
+  padding-block: 72px 88px;
+}
+
+.job h2 {
+  align-self: end;
+  font-size: 1.5rem;
+}
+
+.job p {
+  max-width: 24em;
+  margin-top: 8px;
+}
+
+.phone {
+  width: min(100%, 300px);
+  height: auto;
+  margin-top: 28px;
+  border: 8px solid var(--phone);
+  border-radius: 36px;
+}
+
+.yours {
+  display: grid;
+  gap: 24px;
+  padding-block: 72px 88px;
+  border-top: 1px solid var(--border);
+}
+
+.yours h2 {
+  max-width: 12em;
+}
+
+.yours p {
+  max-width: 36em;
+}
+
+.yours p + p {
+  margin-top: 20px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 32px;
+  padding-block: 20px;
+}
+
+footer p {
+  margin-right: auto;
+  color: var(--text-secondary);
+}
+
+footer a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+/* Privacy policy */
+
+.policy {
+  max-width: 44rem;
+  padding-block: 24px 88px;
+}
+
+.policy h1 {
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem);
+}
+
+.policy h2 {
+  margin-top: 40px;
+  font-size: 1.375rem;
+}
+
+.policy p,
+.policy ul {
+  margin-top: 12px;
+}
+
+.policy ul {
+  padding-left: 1.25em;
+}
+
+.policy li + li {
+  margin-top: 6px;
+}
+
+.policy .date {
+  color: var(--text-secondary);
+}
+
+.policy .short {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--highlight);
+  font-weight: 700;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 372px;
+    column-gap: 72px;
+  }
+
+  .hero-text {
+    align-self: center;
+    padding-bottom: 64px;
+  }
+
+  .paper {
+    margin-inline: 16px;
+  }
+
+  .receipt {
+    padding-inline: 24px;
+    font-size: 0.9375rem;
+  }
+
+  .sky::before {
+    -webkit-mask:
+      var(--star-shape) 3% 16% / 18px no-repeat,
+      var(--star-shape) 50% 9% / 16px no-repeat,
+      var(--star-shape) 97% 56% / 16px no-repeat,
+      var(--star-shape) 6% 88% / 16px no-repeat,
+      var(--star-shape) 34% 80% / 20px no-repeat,
+      var(--star-shape) 59% 93% / 16px no-repeat;
+    mask:
+      var(--star-shape) 3% 16% / 18px no-repeat,
+      var(--star-shape) 50% 9% / 16px no-repeat,
+      var(--star-shape) 97% 56% / 16px no-repeat,
+      var(--star-shape) 6% 88% / 16px no-repeat,
+      var(--star-shape) 34% 80% / 20px no-repeat,
+      var(--star-shape) 59% 93% / 16px no-repeat;
+  }
+
+  .jobs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 56px;
+    padding-block: 88px 112px;
+  }
+
+  /* The heading, the text and the phone of all three stand on the same lines. */
+  .job {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .yours {
+    grid-template-columns: 1fr 1.6fr;
+    column-gap: 72px;
+    padding-block: 88px 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt {
+    animation: none;
+  }
+}
