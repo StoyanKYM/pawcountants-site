@@ -364,6 +364,28 @@ a {
   border-radius: 36px;
 }
 
+.example {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  padding-block: 72px 88px;
+  border-top: 1px solid var(--border);
+}
+
+.example p {
+  max-width: 28em;
+  margin-top: 16px;
+}
+
+/* A sheet of paper, white in the dark theme too. */
+
+.example img {
+  width: min(100%, 520px);
+  height: auto;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
 .yours {
   display: grid;
   gap: 24px;
@@ -502,6 +524,16 @@ footer a {
     display: grid;
     grid-row: span 3;
     grid-template-rows: subgrid;
+  }
+
+  .example {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 72px;
+    padding-block: 88px 112px;
+  }
+
+  .example img {
+    justify-self: end;
   }
 
   .yours {

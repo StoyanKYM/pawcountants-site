@@ -1,40 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="bg">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- The browser refuses everything that is not a file of this website. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self' 'unsafe-inline' data:; form-action 'none'; base-uri 'none'"
+      content="default-src 'self' data:; script-src 'none'; form-action 'none'; base-uri 'none'"
     />
-    <script>
-      // A visitor with a Bulgarian browser starts on the Bulgarian page. The link to English
-      // still works, because then the visitor comes from this same site.
-      if (
-        location.protocol !== "file:" &&
-        navigator.language.startsWith("bg") &&
-        !document.referrer.startsWith(location.origin)
-      ) {
-        location.replace("bg/");
-      }
-    </script>
-    <title>Pawcountants: an expense tracker for Android</title>
+    <title>Pawcountants: сметки и бележки, приложение за Android</title>
     <meta
       name="description"
-      content="Scan the QR code on a Bulgarian receipt, and the expense writes itself down. Free, without ads and without registration."
+      content="Месечните сметки и касовите бележки на едно място, с готов отчет в PDF, Word и Excel. Безплатно, без реклами и без регистрация."
     />
     <link rel="canonical" href="https://stoyankym.github.io/pawcountants-site/" />
-    <link rel="alternate" hreflang="en" href="https://stoyankym.github.io/pawcountants-site/" />
-    <link rel="alternate" hreflang="bg" href="https://stoyankym.github.io/pawcountants-site/bg/" />
+    <link rel="alternate" hreflang="en" href="https://stoyankym.github.io/pawcountants-site/en/" />
+    <link rel="alternate" hreflang="bg" href="https://stoyankym.github.io/pawcountants-site/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://stoyankym.github.io/pawcountants-site/en/"
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pawcountants: an expense tracker for Android" />
+    <meta property="og:title" content="Pawcountants: сметки и бележки, приложение за Android" />
     <meta
       property="og:description"
-      content="Scan the QR code on a Bulgarian receipt, and the expense writes itself down. Free, without ads and without registration."
+      content="Месечните сметки и касовите бележки на едно място, с готов отчет в PDF, Word и Excel. Безплатно, без реклами и без регистрация."
     />
     <meta property="og:url" content="https://stoyankym.github.io/pawcountants-site/" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content="bg_BG" />
     <meta
       property="og:image"
       content="https://stoyankym.github.io/pawcountants-site/images/share.png"
@@ -46,7 +40,7 @@
     <link rel="apple-touch-icon" href="images/icon.png" />
     <link
       rel="preload"
-      href="fonts/nunito-latin-wght-normal.woff2"
+      href="fonts/nunito-cyrillic-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -60,7 +54,7 @@
           <img src="images/icon.png" alt="" width="36" height="36" />
           Pawcountants
         </a>
-        <a class="language" href="bg/index.html" lang="bg" hreflang="bg">Български</a>
+        <a class="language" href="en/index.html" lang="en" hreflang="en">English</a>
       </div>
     </header>
 
@@ -68,19 +62,21 @@
       <div class="sky">
         <div class="wrap hero">
           <div class="hero-text">
-            <h1>Three small accountants for your receipts</h1>
+            <h1>Трима малки счетоводители за твоите сметки и бележки</h1>
             <p>
-              Scan the QR code on a Bulgarian receipt, and the amount and the date fill themselves
-              in. At the end of the month, the report is ready to share.
+              Сканирай QR кода на касовата бележка, и сумата и датата се попълват сами, или запиши
+              месечните сметки на ръка. В края на месеца отчетът е готов за споделяне.
             </p>
-            <p class="soon">Coming soon for Android. The code on this receipt will open the app.</p>
+            <p class="soon">
+              Очаквай скоро за Android. Кодът на тази бележка ще отваря приложението.
+            </p>
           </div>
 
           <div class="printer">
             <div
               class="mascots"
               role="img"
-              aria-label="The fox with a calculator, the kiwi with a phone and the hedgehog with folders"
+              aria-label="Лисицата с калкулатор, кивито с телефон и таралежът с папки"
             >
               <img src="images/fox.webp" alt="" width="413" height="555" />
               <img src="images/kiwi.webp" alt="" width="414" height="541" />
@@ -90,31 +86,35 @@
             <div class="paper">
               <div class="receipt">
                 <p class="name">PAWCOUNTANTS</p>
-                <p>Cashiers: fox, kiwi, hedgehog</p>
+                <p>Касиери: лисица, киви, таралеж</p>
                 <dl>
                   <div>
-                    <dt>The app</dt>
-                    <dd>0.00</dd>
+                    <dt>Приложение</dt>
+                    <dd>0,00</dd>
                   </div>
                   <div>
-                    <dt>Subscription</dt>
-                    <dd>0.00</dd>
+                    <dt>Абонамент</dt>
+                    <dd>0,00</dd>
                   </div>
                   <div>
-                    <dt>Ads</dt>
+                    <dt>Реклами</dt>
                     <dd>0</dd>
                   </div>
                   <div>
-                    <dt>Registration</dt>
+                    <dt>Известия</dt>
                     <dd>0</dd>
                   </div>
                   <div>
-                    <dt>Data we collect</dt>
+                    <dt>Регистрация</dt>
+                    <dd>0</dd>
+                  </div>
+                  <div>
+                    <dt>Данни, които събираме</dt>
                     <dd>0</dd>
                   </div>
                   <div class="total">
-                    <dt>TOTAL</dt>
-                    <dd>€0.00</dd>
+                    <dt>ОБЩА СУМА</dt>
+                    <dd>0,00 €</dd>
                   </div>
                 </dl>
                 <div class="qr">
@@ -134,10 +134,10 @@
                       stroke-linecap="round"
                     />
                   </svg>
-                  <span>Coming soon</span>
+                  <span>Очаквай скоро</span>
                 </div>
                 <p>Android</p>
-                <p class="bye">Thank you! Keep your receipts.</p>
+                <p class="bye">Благодарим! Пази си бележките.</p>
               </div>
             </div>
           </div>
@@ -147,45 +147,45 @@
       <div class="sheet">
         <div class="wrap jobs">
           <section class="job">
-            <h2>The fox writes it down</h2>
+            <h2>Лисицата записва</h2>
             <p>
-              Add an expense in a few taps, or split one receipt into several categories. You see
-              what you spent and what you saved this month.
+              Добави разход с няколко докосвания. Наемът и абонаментите се добавят сами, а една
+              бележка може да се раздели в няколко категории.
             </p>
             <img
               class="phone"
-              src="images/home-en.webp"
-              alt="The Home screen: €603.20 spent in December 2026, by category, and €150.00 of savings"
+              src="images/home-bg.webp"
+              alt="Екранът Начало: похарчени 603,20 € през декември 2026 по категории и спестени 150,00 €"
               width="720"
               height="1480"
               loading="lazy"
             />
           </section>
           <section class="job">
-            <h2>The kiwi reads the receipt</h2>
+            <h2>Кивито чете бележката</h2>
             <p>
-              Point the phone at the QR code. If that receipt is already in the app, you get a
-              warning.
+              Насочи телефона към QR кода, и сумата и датата се попълват сами. Ако бележката вече е
+              в приложението, получаваш предупреждение.
             </p>
             <img
               class="phone"
-              src="images/scan-en.webp"
-              alt="The Scan screen: the camera sees a receipt, with a frame around its QR code"
+              src="images/scan-bg.webp"
+              alt="Екранът Сканиране: камерата вижда касова бележка с рамка около QR кода"
               width="720"
               height="1480"
               loading="lazy"
             />
           </section>
           <section class="job">
-            <h2>The hedgehog reports</h2>
+            <h2>Таралежът прави отчета</h2>
             <p>
-              See a month or a whole year at a glance, and share it as a PDF, a Word file or an
-              Excel table.
+              Виж месеца или цялата година с един поглед и ги сподели като PDF, Word файл или Excel
+              таблица.
             </p>
             <img
               class="phone"
-              src="images/reports-en.webp"
-              alt="The Reports screen: the month in review, with the highlights of December"
+              src="images/reports-bg.webp"
+              alt="Екранът Отчети: месецът накратко, с най-важното за декември"
               width="720"
               height="1480"
               loading="lazy"
@@ -193,24 +193,41 @@
           </section>
         </div>
 
+        <section class="wrap example">
+          <div>
+            <h2>Това е отчетът, който получаваш</h2>
+            <p>
+              Всички разходи за месеца или годината по категории, с общите суми и начина на плащане.
+              Вземи го като PDF, Word файл или Excel таблица и го прати на когото ти решиш.
+            </p>
+          </div>
+          <img
+            src="images/report-bg.webp"
+            alt="Отчет за декември 2026: разходите по категории с общите им суми, 603,20 € похарчени, от тях 85,20 € в брой и 518,00 € с карта или през банка"
+            width="1000"
+            height="1131"
+            loading="lazy"
+          />
+        </section>
+
         <section class="wrap yours">
-          <h2>Your expenses stay on your phone</h2>
+          <h2>Разходите ти остават на твоя телефон</h2>
           <div>
             <p>
-              The app has no accounts and no server. We cannot see what you spend, and we cannot
-              bring it back if you lose the phone. So once a month the app reminds you to save a
-              backup.
+              Приложението няма профили и няма сървър. Данните остават на телефона ти и ти решаваш с
+              кого да ги споделиш. Ние не ги виждаме и не можем да ги върнем, ако загубиш телефона.
+              Затова веднъж месечно екранът Начало ти напомня да запазиш копие.
             </p>
             <p>
-              One part comes from Google: the reader of the QR codes. It reads them on the phone and
-              does not send the receipts anywhere, but it tells Google how it works, together with
-              technical data about the phone and the app. The details are in the
-              <a href="privacy.html">privacy policy</a>.
+              Една част е от Google: четецът на QR кодовете. Той ги чете на телефона и не изпраща
+              бележките никъде, но съобщава на Google как работи, заедно с технически данни за
+              телефона и приложението. Подробностите са в
+              <a href="privacy.html">политиката за поверителност</a>.
             </p>
             <p>
-              You do not have to take our word for it. The
-              <a href="https://github.com/StoyanKYM/pawcountants">source code</a> is public, under
-              the GPL-3.0 license.
+              Не е нужно да ни вярваш на думи.
+              <a href="https://github.com/StoyanKYM/pawcountants">Кодът на приложението</a> е
+              публичен, с лиценз GPL-3.0.
             </p>
           </div>
         </section>
@@ -219,12 +236,12 @@
 
     <footer>
       <div class="wrap">
-        <p>© 2026 Stoyan</p>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="https://github.com/StoyanKYM/pawcountants">Source code</a>
+        <p>© 2026 Стоян Кюмюрджиев</p>
+        <a href="privacy.html">Политика за поверителност</a
+        ><a href="mailto:tqnatabulgaria@gmail.com">Пиши ни</a>
+        <a href="https://github.com/StoyanKYM/pawcountants">Код на приложението</a>
         <p class="marks">
-          Android is a trademark of Google LLC. QR Code is a registered trademark of DENSO WAVE
-          INCORPORATED.
+          Android е марка на Google LLC. QR Code е регистрирана марка на DENSO WAVE INCORPORATED.
         </p>
       </div>
     </footer>
