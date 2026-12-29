@@ -75,9 +75,9 @@
         For the app Pawcountants and for this website. In force from 29 December 2026.
       </p>
       <p class="short">
-        We collect nothing about you. What you enter in the app stays on your phone, unless you or
-        your phone make a copy of it. Only the QR reader of Google sends something out, and that is
-        technical data. If you write to us, we see your message. All of it is explained below.
+        We collect nothing about you. The app has no access to the internet. What you enter stays on
+        your phone, unless you or your phone make a copy of it. If you write to us, we see your
+        message. All of it is explained below.
       </p>
 
       <h2>Who makes the app</h2>
@@ -96,7 +96,11 @@
           when you scan the same receipt again.
         </li>
       </ul>
-      <p>The app has no accounts and no server of its own, so none of this reaches us.</p>
+      <p>
+        The app has no accounts and no server of its own, so none of this reaches us. It does not
+        ask Android for access to the internet either, so it cannot send anything by itself. The
+        links in it open in your browser.
+      </p>
       <h2>The camera</h2>
       <p>
         The app turns the camera on only for the Scan tab, and only to read a QR code. It does not
@@ -104,26 +108,21 @@
       </p>
       <h2>The QR reader of Google</h2>
       <p>
-        The app reads the codes with ML Kit, a library of Google. The reading happens on the phone.
-        Google says that ML Kit does not send the pictures or what it reads in them to its servers.
+        The app reads the codes with ML Kit, a library of Google. The reading happens on the phone
+        and works without internet. The picture and what is read in it do not go to Google.
       </p>
-      <p>ML Kit does send Google technical data, for diagnostics and usage analytics:</p>
-      <ul>
-        <li>the maker, the model and the Android version of the phone</li>
-        <li>the name and the version of the app</li>
-        <li>
-          an identifier of this installation of the app, which is not meant to identify you or the
-          phone
-        </li>
-        <li>how fast the reader works, its settings, the size of what it processes, and errors</li>
-      </ul>
       <p>
-        The data is encrypted on the way. We do not receive it, and we have no switch that stops it.
-        Read more in
+        ML Kit can tell the Google Play services on your phone which app scanned, when, and whether
+        it worked, at most once every half an hour. It does not tell them what the receipt says.
+        These services are a part of the phone, not of the app, and have their own access to the
+        internet. The
+        <a href="https://policies.google.com/privacy">privacy policy of Google</a> applies to them.
+      </p>
+      <p>
+        In other apps, ML Kit also sends Google
         <a href="https://developers.google.com/ml-kit/android-data-disclosure"
-          >what ML Kit collects</a
-        >
-        and in the <a href="https://policies.google.com/privacy">privacy policy of Google</a>.
+          >technical data about the phone</a
+        >. Here it cannot, because the app has no access to the internet.
       </p>
       <h2>Backups and reports</h2>
       <p>
@@ -132,14 +131,19 @@
         it.
       </p>
       <p>
-        If backup is turned on in the settings of your phone, Android can also keep a copy of the
-        data of the app in your own Google account. We cannot see that copy.
+        Android can also keep a copy of the data of the app in your own Google account. It does so
+        only if backup is turned on in the settings of your phone and the screen is locked with a
+        PIN, a pattern or a password. That lock encrypts the copy, so nobody else can read it, and
+        neither can we. When you move to a new phone, Android can also transfer the data directly
+        from the old one.
       </p>
       <h2>How to delete your data</h2>
       <p>
         You can delete every expense in the app. When you uninstall the app or clear its data in the
         settings of Android, everything it holds on the phone is gone. Files that you saved or
-        shared, and the copy in your Google account, you delete where they are.
+        shared, you delete where they are. The copy of Android stays in your Google account and
+        brings your expenses back if you install the app again. You delete it in Google Drive, in
+        the section with the backups.
       </p>
       <p>
         We hold nothing about you, unless you wrote to us. If you did, ask us and we will delete
