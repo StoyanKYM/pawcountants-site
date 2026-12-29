@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser refuses everything that is not a file of this website. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' data:; form-action 'none'; base-uri 'none'"
+    />
     <title>Privacy policy of Pawcountants</title>
     <meta
       name="description"
@@ -62,7 +67,9 @@
         For the app Pawcountants and for this website. In force from 28 December 2026.
       </p>
       <p class="short">
-        We collect nothing about you. What you enter in the app stays on your phone.
+        We collect nothing about you. What you enter in the app stays on your phone, unless you or
+        your phone make a copy of it. Only the QR reader of Google sends something out, and that is
+        technical data. All of it is explained below.
       </p>
 
       <h2>Who makes the app</h2>
@@ -140,6 +147,11 @@
         Ask them <a href="https://github.com/StoyanKYM/pawcountants/issues">on GitHub</a>. Everybody
         can read what you write there, so leave out personal details.
       </p>
+      <p>
+        If you think that something is wrong with how your data is handled, you can also turn to the
+        data protection authority of your country. In Bulgaria it is the
+        <a href="https://cpdp.bg/">Commission for Personal Data Protection</a>.
+      </p>
     </main>
 
     <footer>
@@ -147,6 +159,10 @@
         <p>© 2026 Stoyan</p>
         <a href="privacy.html" aria-current="page">Privacy policy</a>
         <a href="https://github.com/StoyanKYM/pawcountants">Source code</a>
+        <p class="marks">
+          Android is a trademark of Google LLC. QR Code is a registered trademark of DENSO WAVE
+          INCORPORATED.
+        </p>
       </div>
     </footer>
   </body>

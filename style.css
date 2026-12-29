@@ -393,6 +393,11 @@ footer p {
   color: var(--text-secondary);
 }
 
+footer .marks {
+  width: 100%;
+  font-size: 0.875rem;
+}
+
 footer a {
   display: flex;
   align-items: center;

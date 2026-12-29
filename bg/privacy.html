@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser refuses everything that is not a file of this website. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' data:; form-action 'none'; base-uri 'none'"
+    />
     <title>Политика за поверителност на Pawcountants</title>
     <meta
       name="description"
@@ -63,7 +68,9 @@
       <h1>Политика за поверителност</h1>
       <p class="date">За приложението Pawcountants и за този сайт. В сила от 28 декември 2026 г.</p>
       <p class="short">
-        Не събираме нищо за теб. Каквото въведеш в приложението, остава на твоя телефон.
+        Не събираме нищо за теб. Каквото въведеш в приложението, остава на твоя телефон, освен ако
+        ти или телефонът не направите копие. Само QR четецът на Google изпраща нещо навън:
+        технически данни. Всичко е обяснено по-долу.
       </p>
 
       <h2>Кой прави приложението</h2>
@@ -125,8 +132,8 @@
       <p>Ние не пазим нищо за теб, затова няма какво да изтрием.</p>
       <h2>Този сайт</h2>
       <p>
-        Сайтът няма бисквитки и не следи посещенията, и не зарежда нищо от други сайтове. Намира се
-        в GitHub, който
+        Сайтът няма бисквитки, не следи посещенията и не зарежда нищо от други сайтове. Намира се в
+        GitHub, който
         <a
           href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection"
           >записва IP адреса на посетителите</a
@@ -140,6 +147,10 @@
         Задай ги <a href="https://github.com/StoyanKYM/pawcountants/issues">в GitHub</a>. Там всеки
         може да прочете какво пишеш, затова не споделяй лични данни.
       </p>
+      <p>
+        Ако смяташ, че нещо с данните ти не е наред, можеш да се обърнеш и към
+        <a href="https://cpdp.bg/">Комисията за защита на личните данни</a>.
+      </p>
     </main>
 
     <footer>
@@ -147,6 +158,9 @@
         <p>© 2026 Stoyan</p>
         <a href="privacy.html" aria-current="page">Политика за поверителност</a>
         <a href="https://github.com/StoyanKYM/pawcountants">Код на приложението</a>
+        <p class="marks">
+          Android е марка на Google LLC. QR Code е регистрирана марка на DENSO WAVE INCORPORATED.
+        </p>
       </div>
     </footer>
   </body>

@@ -14,6 +14,7 @@ The landing page and the privacy policy of [Pawcountants](https://github.com/Sto
 
 - Change both languages together. The pages in `bg/` have the same parts in the same order.
 - Load nothing from other websites: no fonts, no analytics, no videos. The privacy policy promises it.
+- The line `Content-Security-Policy` in the `<head>` makes the browser refuse everything that comes from another website. If something new does not show up, look there first.
 - When the app starts to send or keep anything new, change the privacy policy first, with a new date.
 - The address of the site stands in the `<head>` of all four pages. If the site moves, replace it there.
 

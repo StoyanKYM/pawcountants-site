@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The browser refuses everything that is not a file of this website. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' data:; form-action 'none'; base-uri 'none'"
+    />
     <script>
       // A visitor with a Bulgarian browser starts on the Bulgarian page. The link to English
       // still works, because then the visitor comes from this same site.
@@ -217,6 +222,10 @@
         <p>© 2026 Stoyan</p>
         <a href="privacy.html">Privacy policy</a>
         <a href="https://github.com/StoyanKYM/pawcountants">Source code</a>
+        <p class="marks">
+          Android is a trademark of Google LLC. QR Code is a registered trademark of DENSO WAVE
+          INCORPORATED.
+        </p>
       </div>
     </footer>
   </body>
