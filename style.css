@@ -253,12 +253,20 @@ a {
   mask:
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 7.5px) no-repeat,
     var(--teeth);
-  animation: print 1.5s steps(17) both;
+  animation: print 1.7s steps(17);
 }
+
+/* The receipt is out a little before the end. A browser can skip the very last moment of an
+   animation, and then the receipt would stay one step too high. */
 
 @keyframes print {
   from {
     transform: translateY(-100%);
+  }
+
+  88%,
+  to {
+    transform: none;
   }
 }
 
