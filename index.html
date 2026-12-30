@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="bg">
+<!-- data-app is "soon" until the app is in Google Play, and "live" after that. See README.md. -->
+<html lang="bg" data-app="soon">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,9 +72,15 @@
               Сканирай QR кода на касовата бележка, и сумата и датата се попълват сами, или запиши
               месечните сметки на ръка. В края на месеца отчетът е готов за споделяне.
             </p>
-            <p class="soon">
-              Очаквай скоро за Android. Кодът на тази бележка ще отваря приложението.
+            <p class="button soon">Скоро в Google Play</p>
+            <p class="live">
+              <a
+                class="button"
+                href="https://play.google.com/store/apps/details?id=io.github.stoyankym.pawcountants"
+                >Изтегли от Google Play</a
+              >
             </p>
+            <p class="terms">Безплатно, за Android 7 или по-нов.</p>
           </div>
 
           <div class="printer">
@@ -121,7 +128,7 @@
                     <dd>0,00 €</dd>
                   </div>
                 </dl>
-                <div class="qr">
+                <div class="qr soon">
                   <svg
                     viewBox="0 0 168 168"
                     fill="none"
@@ -140,7 +147,20 @@
                   </svg>
                   <span>Очаквай скоро</span>
                 </div>
-                <p>Android</p>
+                <p class="soon on-computer">Скоро тук ще сканираш кода с телефона си.</p>
+                <a
+                  class="qr live"
+                  href="https://play.google.com/store/apps/details?id=io.github.stoyankym.pawcountants"
+                >
+                  <img
+                    src="images/google-play-code.svg"
+                    alt="QR код, който отваря Pawcountants в Google Play"
+                    width="37"
+                    height="37"
+                  />
+                </a>
+                <p class="live on-computer">Сканирай кода с телефона си и изтегли приложението.</p>
+                <p class="live on-phone">На телефон си? Докосни кода.</p>
                 <p class="bye">Благодарим! Пази си бележките.</p>
               </div>
             </div>
@@ -245,7 +265,8 @@
         ><a href="mailto:tqnatabulgaria@gmail.com">Пиши ни</a>
         <a href="https://github.com/StoyanKYM/pawcountants">Код на приложението</a>
         <p class="marks">
-          Android е марка на Google LLC. QR Code е регистрирана марка на DENSO WAVE INCORPORATED.
+          Android и Google Play са марки на Google LLC. QR Code е регистрирана марка на DENSO WAVE
+          INCORPORATED.
         </p>
       </div>
     </footer>

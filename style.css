@@ -39,6 +39,7 @@
   --text: #2b332e;
   --text-secondary: #5a645d;
   --primary: #2f7045;
+  --on-primary: #fff;
   --border: #e3e0d6;
   --highlight: #cdebdb;
   --sky-top: #d9f2e5;
@@ -57,6 +58,7 @@
     --text: #f1f4ee;
     --text-secondary: #b1bbb3;
     --primary: #8fd0a3;
+    --on-primary: #16231b;
     --border: #334038;
     --highlight: #2d4b3a;
     --sky-top: #1f3d31;
@@ -199,8 +201,41 @@ a {
   margin-top: 20px;
 }
 
-.hero-text .soon {
-  font-weight: 700;
+/* The way to the app. Before it is in Google Play the same place only says so. */
+
+[data-app="soon"] .live,
+[data-app="live"] .soon {
+  display: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 12px 28px;
+  border: 2px solid var(--primary);
+  border-radius: 28px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.button.soon {
+  border-style: dashed;
+  background: none;
+  color: var(--text);
+}
+
+a.button:hover {
+  text-decoration: underline;
+}
+
+.hero-text .terms {
+  margin-top: 12px;
+  font-size: 1rem;
 }
 
 /* The mascots stand on the printer, and the receipt comes out of it. */
@@ -303,12 +338,38 @@ a {
   font-size: 1.25rem;
 }
 
-/* The place of the QR code. When there is an APK, a real code goes here, see README.md. */
+/* The QR code. Nobody can scan their own phone, so there the code is for tapping. */
 
 .qr {
   position: relative;
   width: 168px;
-  margin: 24px auto 8px;
+  margin: 24px auto 16px;
+}
+
+/* A camera needs dark squares on white paper, also in the dark, so it keeps the colors. */
+a.qr {
+  display: block;
+  color: inherit;
+}
+
+.qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.on-phone {
+  display: none;
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .on-phone {
+    display: block;
+  }
+
+  .on-computer {
+    display: none;
+  }
 }
 
 .qr span {
