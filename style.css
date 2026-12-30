@@ -476,6 +476,20 @@ footer a {
   font-weight: 700;
 }
 
+@media (min-width: 700px) {
+  .jobs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+
+  /* The heading, the text and the phone of all three stand on the same lines. */
+  .job {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
 @media (min-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) 372px;
@@ -514,16 +528,8 @@ footer a {
   }
 
   .jobs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 56px;
+    column-gap: 56px;
     padding-block: 88px 112px;
-  }
-
-  /* The heading, the text and the phone of all three stand on the same lines. */
-  .job {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
   }
 
   .example {

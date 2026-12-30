@@ -19,7 +19,7 @@ The landing page and the privacy policy of [Pawcountants](https://github.com/Sto
 - Load nothing from other websites: no fonts, no analytics, no videos. The privacy policy promises it.
 - The line `Content-Security-Policy` in the `<head>` makes the browser refuse every script, and everything that comes from another website. If something new does not show up, look there first.
 - When the app starts to send or keep anything new, change the privacy policy first, with a new date.
-- The address of the site stands in the `<head>` of all four pages. If the site moves, replace it there, and in `src/constants/links.ts` of the app.
+- The address of the site stands in the `<head>` of all pages, also of the two in `bg/`. If the site moves, replace it there, and in `src/constants/links.ts` of the app.
 - The email in the footer and in both privacy policies is also in the app: in `src/constants/links.ts` and in its README. Change it everywhere together.
 
 ## When there is an APK
