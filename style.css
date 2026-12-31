@@ -201,7 +201,18 @@ a {
   margin-top: 20px;
 }
 
-/* The way to the app. Before it is in Google Play the same place only says so. */
+/* The ways to the app. Before it is in Google Play the first one only says so. */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-text .buttons p {
+  margin-top: 0;
+}
 
 [data-app="soon"] .live,
 [data-app="live"] .soon {
@@ -227,6 +238,43 @@ a {
   border-style: dashed;
   background: none;
   color: var(--text);
+}
+
+.button.code,
+.button.apk {
+  padding-inline: 20px 24px;
+}
+
+/* On a phone the buttons fill the whole line. */
+@media (max-width: 480px) {
+  .buttons > * {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+}
+
+.button svg {
+  flex: none;
+  margin-right: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Matte black for the code and silver for the file, the same in both themes. */
+
+.button.code {
+  border-color: #24292f;
+  background: #24292f;
+  color: #fff;
+}
+
+.button.apk {
+  border-color: #b4bcc2;
+  background: linear-gradient(#fff, #dfe4e7);
+  color: #24292f;
 }
 
 a.button:hover {

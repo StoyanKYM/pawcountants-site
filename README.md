@@ -24,6 +24,17 @@ The landing page and the privacy policy of [Pawcountants](https://github.com/Sto
 - The address of the site stands in the `<head>` of all pages, also of the two in `bg/`. If the site moves, replace it there, and in `src/constants/links.ts` of the app.
 - The email in the footer and in both privacy policies is also in the app: in `src/constants/links.ts` and in its README. Change it everywhere together.
 
+## The button for the APK
+
+"Download APK" opens `https://github.com/StoyanKYM/pawcountants/releases/latest/download/Pawcountants.apk`. GitHub always gives the file from the latest release there, so for a new version only the release changes, not this website:
+
+1. In the repository of the app open Releases and choose "Draft a new release".
+2. Make a tag with the version, for example `v1.1.4`, on `main`.
+3. Attach the file. It must be named exactly `Pawcountants.apk`, or the button leads to an error.
+4. Leave "Set as the latest release" on, and do not mark it as a pre-release.
+
+If the file becomes much bigger or smaller than 60 MB, change the line under the buttons in both languages.
+
 ## When the app is in Google Play
 
 Everything is ready and waits for one word. At the very top of `index.html` and of `en/index.html` change `data-app="soon"` to `data-app="live"`. Then:
