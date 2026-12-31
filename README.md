@@ -6,14 +6,14 @@ Google Play:
 
 The landing page and the privacy policy of [Pawcountants](https://github.com/StoyanKYM/pawcountants), in Bulgarian and in English. Plain HTML and CSS: nothing to install and nothing to build. Open `index.html` in a browser to see it.
 
-| File                              | What it is                                                                                                                                                                         |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`, `en/index.html`     | The landing page. Bulgarian comes first, because the app reads Bulgarian receipts                                                                                                  |
-| `privacy.html`, `en/privacy.html` | The privacy policy                                                                                                                                                                 |
-| `bg/`                             | Sends old links to the Bulgarian pages, which were there before                                                                                                                    |
-| `style.css`                       | The look of all pages                                                                                                                                                              |
-| `images/`                         | The mascots, the pictures of the app and of a report with invented expenses, `share.png` and `share-en.png`, which other apps show next to a link, and the QR code for Google Play |
-| `fonts/`                          | Nunito and PT Mono, with their licenses                                                                                                                                            |
+| File                              | What it is                                                                                                                                                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index.html`, `en/index.html`     | The landing page. Bulgarian comes first, because the app reads Bulgarian receipts                                                                                                                      |
+| `privacy.html`, `en/privacy.html` | The privacy policy                                                                                                                                                                                     |
+| `bg/`                             | Sends old links to the Bulgarian pages, which were there before                                                                                                                                        |
+| `style.css`                       | The look of all pages                                                                                                                                                                                  |
+| `images/`                         | The mascots, the pictures of the app and of a report with invented expenses, `share.png` and `share-en.png`, which other apps show next to a link, the QR code for Google Play, and the logo of GitHub |
+| `fonts/`                          | Nunito and PT Mono, with their licenses                                                                                                                                                                |
 
 ## Rules
 
@@ -50,4 +50,4 @@ Google allows its [official badge](https://play.google.com/intl/en_us/badges/) o
 
 ## Rights
 
-The name, the logo and the mascots are not free to reuse. The fonts are under the SIL Open Font License.
+The name, the logo and the mascots are not free to reuse. `images/github.svg` is the official logo of GitHub. It may only link to GitHub, and [it must not be changed](https://github.com/logos). The fonts are under the SIL Open Font License.

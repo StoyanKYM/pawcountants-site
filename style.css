@@ -240,7 +240,6 @@ a {
   color: var(--text);
 }
 
-.button.code,
 .button.apk {
   padding-inline: 20px 24px;
 }
@@ -268,7 +267,12 @@ a {
 .button.code {
   border-color: #24292f;
   background: #24292f;
-  color: #fff;
+}
+
+/* The official white logo, not changed in any way. */
+.button.code img {
+  width: auto;
+  height: 26px;
 }
 
 .button.apk {
