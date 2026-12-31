@@ -189,8 +189,10 @@ a {
 }
 
 .hero h1 {
+  /* However large the text of the browser is, the longest word stays on one line. */
+  --longest-word: 12vw;
   max-width: 13ch;
-  font-size: clamp(2.375rem, 1.5rem + 4vw, 4.25rem);
+  font-size: min(clamp(2.375rem, 1.5rem + 4vw, 4.25rem), var(--longest-word));
   font-weight: 900;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -247,8 +249,9 @@ a {
 /* On a phone the buttons fill the whole line. */
 @media (max-width: 480px) {
   .buttons > * {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
     justify-content: center;
+    text-align: center;
   }
 }
 
@@ -552,6 +555,7 @@ footer a {
 
 .policy {
   max-width: 44rem;
+  overflow-wrap: break-word;
   padding-block: 24px 88px;
 }
 
@@ -607,6 +611,10 @@ footer a {
   .hero {
     grid-template-columns: minmax(0, 1fr) 372px;
     column-gap: 72px;
+  }
+
+  .hero h1 {
+    --longest-word: calc((min(100vw, 1168px) - 492px) / 7.5);
   }
 
   .hero-text {
